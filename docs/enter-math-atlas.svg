@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="56" viewBox="0 0 284 56" role="img" aria-labelledby="title">
+  <title id="title">点击进入数学研习室</title>
+  <rect x=".5" y=".5" width="283" height="55" rx="12" fill="#096453" stroke="#37a38c"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path d="M32 21Q26 17 20 19V37Q26 35 32 39Q38 35 44 37V19Q38 17 32 21V39"/>
+    <path d="M244 28h18m-7-7 7 7-7 7"/>
+  </g>
+  <text x="143" y="35" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="19" font-weight="bold" fill="#fff">点击进入数学研习室</text>
+</svg>

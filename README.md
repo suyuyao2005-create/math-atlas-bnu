@@ -1,6 +1,10 @@
 # 数学研习室 · 本科数学学习合集
 
-[在线学习](https://math-atlas-lrs.jocosechasm32.chatgpt.site/) · [北师大专区](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#bnu) · [反馈广场](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#feedback)
+[![点击进入数学研习室](docs/enter-math-atlas.svg)](https://math-atlas-lrs.jocosechasm32.chatgpt.site/)
+
+用手机或电脑[直接在线学习](https://math-atlas-lrs.jocosechasm32.chatgpt.site/)，无需下载代码。
+
+[北师大专区](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#bnu) · [反馈广场](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#feedback)
 
 30 门可独立学习的课程，共 698 节。读者可以从章节目录开始，也可以沿着一个问题逐步追问，结合公式索引、例题、图解实验和自测理解证明。
 
