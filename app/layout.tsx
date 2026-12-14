@@ -1,0 +1,2 @@
+export const metadata={title:"数学研习室 · 本科数学课程集",description:"北师大课程对照与本科数学独立讲义，逐节阅读问题、推导与练习。",icons:{icon:'/logo.svg'}}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="zh-CN"><head><link rel="stylesheet" href="/math/katex.min.css"/><link rel="stylesheet" href="/atlas.css"/><link rel="stylesheet" href="/forum.css"/><link rel="stylesheet" href="/bnu.css"/></head><body>{children}</body></html>}
