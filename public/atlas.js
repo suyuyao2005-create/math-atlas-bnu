@@ -17,22 +17,24 @@ let root=$('#atlas')
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const tex=(s,displayMode=false)=>katex.renderToString(s,{displayMode,throwOnError:false,trust:false,maxExpand:500,maxSize:12,strict:false})
 const rich=s=>String(s||'').split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g).map((t,i)=>i%2?tex(t.startsWith('$$')?t.slice(2,-2):t.slice(1,-1),t.startsWith('$$')):esc(t).replaceAll('\n','<br>')).join('')
-const nav=[['home','课程总览'],['bnu','北师大专区'],['history','学习记录'],['saved','我的收藏'],['books','教材书架'],['feedback','反馈广场']]
+const nav=[['home','课程总览'],['bnu','高校资料'],['history','学习记录'],['saved','我的收藏'],['books','教材书架'],['feedback','反馈广场']]
 const style=c=>'style="--accent:'+c.color+';--wash:'+c.bg+'"'
 const count=c=>c.lessons.filter(l=>state.done.includes(l.key)).length
 function header(){
 return '<header><div class="wrap bar"><a class="brand" href="#home">'+logo()+'数学研习室</a><nav>'+nav.map(([h,l])=>'<a class="'+(h===(course?'home':page)?'active':'')+'" href="#'+h+'">'+(h==='feedback'?bubble:'')+l+'</a>').join('')+'</nav><div class="actions"><button class="icon" aria-label="搜索" data-search>'+icon('search')+'</button><button class="ai" data-ai>'+icon('ai')+'AI 助教</button></div></div></header>'}
 const mark=(key)=>'<button class="icon mark" aria-label="'+(state.saved.includes(key)?'取消收藏':'收藏')+'" aria-pressed="'+state.saved.includes(key)+'" data-mark="'+key+'">'+icon('star',state.saved.includes(key))+'</button>'
-const card=c=>'<article class="card" '+style(c)+'><a href="#'+c.id+'"><div class="pic">'+picture(c.id)+'</div><div class="info"><h2>'+c.name+'</h2><p>'+c.q+'</p><div class="meta">'+icon("book")+c.groups.length+(part(c)?' 单元':' 章')+'<span>·</span>'+c.lessons.length+' 节'+(count(c)?'<strong>已学 '+count(c)+' 节</strong>':'')+'</div></div></a>'+mark(c.id)+'</article>'
+const card=c=>'<article class="card" '+style(c)+'><a href="#'+c.id+'"><div class="pic">'+picture(c.id)+'</div><div class="info"><h2>'+c.name+'</h2><p>'+c.q+'</p><div class="meta">'+icon("book")+(c.extension?'专题导读 · ':'')+c.groups.length+(part(c)?' 单元':' 章')+'<span>·</span>'+c.lessons.length+' 节'+(count(c)?'<strong>已学 '+count(c)+' 节</strong>':'')+'</div></div></a>'+mark(c.id)+'</article>'
 function gallery(){
-$('#filters').innerHTML=['全部课程','基础课程','分析与方程','代数与数论','概率统计','几何与拓扑','计算与应用','师范实践'].map(t=>'<button data-cat="'+t+'" aria-pressed="'+(cat===t)+'">'+t+'</button>').join('')
-let cs=courses.filter(c=>cat==='全部课程'||c.cat===cat)
+const items=courses.filter(c=>location.hash!=='#home/ustc'||c.extension)
+$('#filters').innerHTML=['全部课程','基础课程','分析与方程','代数与数论','概率统计','几何与拓扑','计算与应用','师范实践'].filter(t=>t==='全部课程'||items.some(c=>c.cat===t)).map(t=>'<button data-cat="'+t+'" aria-pressed="'+(cat===t)+'">'+t+'</button>').join('')
+let cs=items.filter(c=>cat==='全部课程'||c.cat===cat)
 $('#total').textContent='共 '+cs.length+' 门课程'
 $('#grid').className=state.view
 $('#grid').innerHTML=cs.map(card).join('')
 all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',state.view===b.dataset.view))}
 function home(){
-return '<section class="hero"><div class="wrap"><div class="intro"><div class="eyebrow">UNDERGRADUATE MATHEMATICS</div><h1>本科数学课程集</h1><p>从问题出发，沿着定义、定理与证明，读懂每门课的内在脉络。</p><button class="search" data-search>'+icon('search')+'搜索课程、知识点或校内资料…<kbd>/</kbd></button></div><canvas id="knot" aria-label="三叶结参数曲面的网格图"></canvas></div></section><main class="wrap"><div class="tools"><div id="filters"></div><div class="views"><span id="total"></span><button class="icon" aria-label="网格视图" data-view="grid">'+icon('grid')+'</button><button class="icon" aria-label="列表视图" data-view="list">'+icon('list')+'</button></div></div><div id="grid"></div></main>'}
+if(location.hash==='#home/ustc')cat='全部课程'
+return '<section class="hero"><div class="wrap"><div class="intro"><div class="eyebrow">UNDERGRADUATE MATHEMATICS</div><h1>'+(location.hash==='#home/ustc'?'中科大专题导读':'本科数学课程集')+'</h1><p>'+(location.hash==='#home/ustc'?'<a class="link" href="#home">全部课程</a>　/　<a class="link" href="#bnu/ustc">中科大试卷</a>　·　本站选编的入门专题':'从问题出发，沿着定义、定理与证明，读懂每门课的内在脉络。')+'</p><button class="search" data-search>'+icon('search')+'搜索课程、知识点或高校资料…<kbd>/</kbd></button></div><canvas id="knot" aria-label="三叶结参数曲面的网格图"></canvas></div></section><main class="wrap"><div class="tools"><div id="filters"></div><div class="views"><span id="total"></span><button class="icon" aria-label="网格视图" data-view="grid">'+icon('grid')+'</button><button class="icon" aria-label="列表视图" data-view="list">'+icon('list')+'</button></div></div><div id="grid"></div></main>'}
 const crumb=(c,l)=>'<div class="bread"><a href="#home">课程总览</a>　/　'+(l?'<a href="#'+c.id+'">'+c.name+'</a>　/　<a href="'+chapterUrl(c,l.g)+'">'+c.groups[l.g].name+'</a>':c.name)+'</div>'
 const row=(l,meta=false)=>'<div class="row"><a href="#'+l.key+'"><i class="num '+(state.done.includes(l.key)?'ok':'')+'">'+(state.done.includes(l.key)?icon("check"):String(l.i+1).padStart(2,'0'))+'</i><div><b>'+l.title+'</b><small>'+(meta?l.meta+'　':'')+l.question+'</small></div></a>'+mark(l.key)+'</div>'
 function books(c,full=false){

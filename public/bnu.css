@@ -42,3 +42,10 @@ nav a[href="#bnu"]{color:var(--teal);font-weight:620}
 @media(max-width:640px){.bar nav{gap:5px}.bar nav a{font-size:clamp(11px,3.3vw,14px)}.bar nav svg{display:none}#filters{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:4px 1px}#filters button{font-size:clamp(12px,3.5vw,14px);padding:7px 0}.bn-filter input{flex-basis:100%}.bn-filter select{flex:1;padding:8px}.bn-group,.bn-row{padding:17px}.bn-row{display:block}.bn-row a{display:inline-block;margin-top:7px;font-size:.9rem}.bn-files small{font-size:.78rem}.bn-chips a{font-size:.84rem}.bn-actions{gap:15px}.bn-title h2{font-size:1.17rem}.bn-source a{margin:0}.bn-group h2{max-width:62vw}.bn-files a{font-size:.89rem}.bn-row a{overflow-wrap:anywhere}}
 
 .bn-filter select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' width='16' height='16'%3E%3Cpath fill='none' stroke='%2342635e' stroke-width='1.6' d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:36px}
+
+.ustc .bn-filter select{max-width:240px}
+.ustc .bn-files em{display:block;font-size:14px;font-style:normal;color:var(--muted);margin-top:4px}
+.ustc-report{font-size:14px;margin-top:14px}
+.ustc .bn-chips a:first-child{font-weight:650}
+.ustc .bn-filter input{flex:1 1 245px}
+@media(max-width:680px){.ustc .bn-filter select{flex:1 1 40%;max-width:100%}.ustc .bn-filter input{flex-basis:100%}.ustc .course-tabs{flex-wrap:wrap;gap:10px 16px}}

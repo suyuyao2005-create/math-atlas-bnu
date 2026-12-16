@@ -4,13 +4,15 @@
 
 用手机或电脑[直接在线学习](https://math-atlas-lrs.jocosechasm32.chatgpt.site/)，无需下载代码。
 
-[北师大专区](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#bnu) · [反馈广场](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#feedback)
+[北师大资料](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#bnu) · [中科大试卷](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#bnu/ustc) · [新增专题导读](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#home/ustc) · [反馈广场](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#feedback)
 
-30 门可独立学习的课程，共 698 节。读者可以从章节目录开始，也可以沿着一个问题逐步追问，结合公式索引、例题、图解实验和自测理解证明。
+30 门原有课程和 34 门专题导读，共 800 节。新增专题每门含 3 节入门讲义，可从先修课、问题主线或一份试卷开始。读者可以从章节目录开始，也可以沿着一个问题逐步追问，结合公式索引、例题、图解实验和自测理解证明。
 
 - 在「数学分析」中比较逐点收敛与一致收敛，再检查什么条件允许交换极限和积分。
 - 在「测度与概率」中改变信息划分，观察条件期望与均方误差。
 - 在北师大专区搜索「数分Ⅱ」「测概」等校内简称，按文件名筛选往年资料并跳转到推荐复习章节。
+
+- 在中科大试卷页搜索「概率论 2025 期末」，或从[回归分析](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#regression)进入数院、管院的对应试卷。
 
 ## 本地开发
 
@@ -53,5 +55,7 @@ npm run build
 ## 资料说明
 
 这是个人学习项目。校内资料索引来自 [sunnylovelyday/database_of_BNUmath](https://github.com/sunnylovelyday/database_of_BNUmath)，仅保留目录信息和来源链接。课程对照参考北京师范大学数学科学学院公布的[数学与应用数学](https://math.bnu.edu.cn/bks/pyfa/224869.htm)与[师范方向](https://math.bnu.edu.cn/bks/pyfa/224868.htm)培养方案。复习建议由本站整理，选课及考试要求请以当年通知为准。
+
+中科大试卷索引来自[校友维护的公开试题库](https://ustcmathexam.github.io/)，本次快照涵盖 7 个分区、76 组资料、634 条索引，指向 631 个不同文件。原文件留在来源站。院系和考试名称遵循原目录，专题讲义独立编写，不代表校方课程大纲。试题来源版本保存在 `public/ustc-data.js`。更新索引、补充讲义或提报问题请查看[协作指南](CONTRIBUTING.md)。
 
 第三方资源保留各自的权利与许可声明。KaTeX、界面样式和构建插件的许可分别随文件放在 public/math、vendor 和 scripts/vite 下。

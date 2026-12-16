@@ -1,3 +1,4 @@
+import {register,seminars} from './seminars.js'
 import {extra} from './additions.js'
 export const courses=[
 ['analysis','数学分析','Mathematical Analysis','基础课程','怎样控制误差，才能交换极限、求导与积分？','#117e71','#e3f4ef'],
@@ -12,11 +13,13 @@ export const courses=[
 ['pde','偏微分方程','Partial Differential Equations','分析与方程','局部微分关系怎样决定解的传播与光滑性？','#1b7f74','#e2f3f0'],
 ...extra
 ].map(([id,name,en,cat,q,color,bg,intro])=>({id,name,en,cat,q,color,bg,intro,books:[],groups:[],lessons:[]}))
+register(courses)
 export async function init(){
 const refs=await (await fetch('/references.json')).json()
 const stable={prob:['sigma','information','measure','measurable',0,1,2,3,4,5,6,7,8],stats:['model',0,1,'risk','rb',2,3,4,5,6,7,8]}
 let ev=await (await fetch('/evans.json')).json()
 await Promise.all(courses.map(async c=>{
+if(c.extension)return
 c.books=refs[c.id]
 if(c.intro)return
 function group(name,intro){c.groups.push({name,intro,ls:[]})}
@@ -38,7 +41,7 @@ add({title,question,body,formula,steps:p.split(/\^(?=(?:[^$]*\$[^$]*\$)*[^$]*$)/
 }))
 // Use the pre-expansion order only for the existing addresses, diagrams and dialogues.
 await Promise.all(courses.map(async c=>{
- const lines=await (await fetch('/curriculum/'+c.id+'.txt')).text()
+ const lines=c.extension?seminars[c.id].units.map(u=>u.line).join('\n'):await (await fetch('/curriculum/'+c.id+'.txt')).text()
  c.original=c.lessons
  c.lessons=[]
  c.groups=[]

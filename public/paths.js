@@ -1,3 +1,4 @@
+import {addPaths} from './seminars.js'
 // Each question is paired with the specific lesson that supports its answer.
 export const paths={}
 export const checks={}
@@ -516,3 +517,5 @@ fa/9~分离定理中的线性泛函能有很多条不同的等值超平面吗？
 pde/7~热核在远处很小，是否意味着传播有一个有限的最远距离？~否~对正时间，全空间热核处处严格为正。很小和精确等于零给出的影响区域不同。
 pde/42~弱导数和经典导数有可能在一切经典可导的光滑区域上一致吗？~是~在光滑区域中对紧支测试函数分部积分，经典导数便满足弱导数定义，两者几乎处处相等。
 `.trim().split('\n')){let [k,q,a,why]=line.split('~');checks[k]={q,a,why}}
+
+addPaths(paths,checks)

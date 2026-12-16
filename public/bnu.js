@@ -1,3 +1,4 @@
+import {examLink,examPage,wireExams,examSearch} from './ustc.js'
 import {files,plans} from './bnu-data.js'
 import {courses} from './data.js'
 import {picture} from './art.js'
@@ -31,14 +32,15 @@ fourier:'对照调和分析选讲讲义的主题。先在有限个频率上用�
 coding:'先用纸笔记录每轮循环的数组下标、变量和输出。再用空输入、单元素、重复值和边界值检查程序。',
 teaching:'把课堂实录分成教师提问、学生原话与自己的判断。选一处错误，设计一个能区分两种误解的追问。'
 }
-const list=courses.flatMap(c=>(c.id==='analysis'?[1,2,3]:c.id==='algebra'?[1,2]:['']).map(i=>{
+const list=courses.filter(c=>!c.extension).flatMap(c=>(c.id==='analysis'?[1,2,3]:c.id==='algebra'?[1,2]:['']).map(i=>{
  const id=c.id+i,[dir,...docs]=files[id]||[],title=c.name+(['','Ⅰ','Ⅱ','Ⅲ'][i]||'')
  const keys=[title,c.name+i,(alias[c.id]||'').split(' ').map(s=>s+i).join(' '),dir||'',c.en].join(' ')
  return {id,c,title,keys,dir,docs}
 })).concat(['transfer','lie'].map(id=>({id,title:files[id][0],keys:files[id][0],dir:files[id][0],docs:files[id].slice(1)})))
 export function campusLink(c,l){
+ if(c.extension)return '<div class="campus-short">'+examLink(c)+'</div>'
  const parts=list.filter(r=>r.c===c&&(!l||!ranges[r.id]||l.g+1>=ranges[r.id][0]&&l.g+1<=ranges[r.id][1]))
- return `<div class="campus-short">${parts.map(r=>`<a href="#bnu/${r.id}">${parts.length>1?r.title:'北师大 · '+(r.docs.length?'历年资料':'课程对照')}${r.docs.length?' · '+r.docs.length+' 份':''} ›</a>`).join('')}</div>`
+ return `<div class="campus-short">${parts.map(r=>`<a href="#bnu/${r.id}">${parts.length>1?r.title:'北师大 · '+(r.docs.length?'历年资料':'课程对照')}${r.docs.length?' · '+r.docs.length+' 份':''} ›</a>`).join('')}${examLink(c)}</div>`
 }
 const extra={
 '中学数学教学概论':['teaching','学生能复述定义，怎样检查他会不会用？','给出一个满足条件的非典型例子，再给一个只缺一个条件的近似反例，让学生分别指出起作用的条件。'],
@@ -121,10 +123,11 @@ function group(r,docs,active){
 function planCard({code,name,credits,r,q,a,group}){
  return `<section class="bn-row"><div><small>${group}　${code}　·　${credits} 学分</small><h3>${name}</h3>${q?`<details><summary>${q}</summary><p>${a}</p></details>`:''}</div><a class="link" href="#bnu/${r.id}">${q?'相关课 · '+r.title:'讲义与资料'} ›</a></section>`
 }
-const tabs=[['','校内资料'],['plan','培养方案'],['teacher','师范方向']]
+const tabs=[['','北师大资料'],['ustc','中科大试卷'],['plan','北师大培养方案'],['teacher','师范方向']]
 export function campus(){
+ if(location.hash.split('/')[1]==='ustc')return examPage(tabs)
  let key=location.hash.split('/')[1],r=byId(key),plan=key==='plan'||key==='teacher',rows=plan?planRows[+(key==='teacher')]:list
- return `<main class="wrap bn"><div class="bread"><a href="#home">课程总览</a>　/　<a href="#bnu">北师大专区</a>${r?'　/　'+r.title:''}</div>
+ return `<main class="wrap bn"><div class="bread"><a href="#home">课程总览</a>　/　<a href="#bnu">高校资料</a>${r?'　/　'+r.title:''}</div>
  <section class="cover course-cover"><div><div class="eyebrow">BEIJING NORMAL UNIVERSITY</div><h1>${r?r.title:'北师大数学研习'}</h1><p>${plan?'按学院 2020 年公布的方案查课程代码与学分，展开问题预习选修课。':r?'按章节复习，或从下方目录查找往年资料。':'从数分、高代的分册到专业选修，按校内课名找讲义和历年资料。'}</p></div><div class="pic">${picture(r?.c?.id||'space')}</div></section>
  <div class="course-tabs">${tabs.map(([v,t])=>`<a href="#bnu${v?'/'+v:''}" ${(plan?key:'')===v?'aria-current="page"':''}>${t}</a>`).join('')}</div>
  <div class="bn-source">${plan?`${source('https://math.bnu.edu.cn/bks/pyfa/'+(key==='teacher'?'224868':'224869')+'.htm','学院原表')}　选录数学及相关课程，分类、预习问题和关联讲义由本站整理。请按入学年级核对最新要求。`:`${source(root,'北师大数院资料库')}　${source(folder('其他资料'),'补充资料')}　${source(folder('教材答案'),'教材习题')}<p>收录 sunnylovelyday 整理的 33 个考试目录，按文件名分类，原件在 GitHub 查看。分册与章节对应为本站复习建议，考试范围请以任课教师为准。</p>`}</div>
@@ -133,6 +136,7 @@ export function campus(){
  <p class="bn-count" role="status"></p><div id="bn-results" class="${plan?'panel':''}"></div></main>`
 }
 export function wireCampus(){
+ if(location.hash.split('/')[1]==='ustc')return wireExams()
  const [input,subject,type]=document.querySelectorAll('.bn-filter input,.bn-filter select')
  const dest=document.getElementById('bn-results'),summary=document.querySelector('.bn-count')
  let key=location.hash.split('/')[1],plan=key==='plan'||key==='teacher'
@@ -167,6 +171,6 @@ export function wireCampus(){
 export function campusSearch(v){
  let q=norm(v)
  let links=planRows.flatMap((rows,i)=>rows.filter(x=>(norm(x.code)===q||x.q&&norm(x.name)===q)).map(x=>`<a href="#bnu/${i?'teacher':'plan'}/${x.code}"><strong>${x.name}</strong>　${x.code} · ${i?'师范方向':'培养方案'}</a>`))
- return links.concat(list.filter(r=>norm(r.keys).includes(q)||r.docs.some(f=>norm(record(f)).includes(q))).map(r=>`<a href="#bnu/${r.id}"><strong>${r.title}</strong>　北师大 · ${r.docs.length?'资料 '+r.docs.length+' 份':'课程对照'}</a>`))
+ return links.concat(examSearch(v),list.filter(r=>norm(r.keys).includes(q)||r.docs.some(f=>norm(record(f)).includes(q))).map(r=>`<a href="#bnu/${r.id}"><strong>${r.title}</strong>　北师大 · ${r.docs.length?'资料 '+r.docs.length+' 份':'课程对照'}</a>`))
 }
 

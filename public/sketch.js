@@ -1,3 +1,4 @@
+import {labs,explore} from './seminar-plots.js'
 const {cos,sin,PI,sqrt,exp,abs,pow}=Math, tau=2*PI
 const c='currentColor',a='#bf6c31',g='#97afae'
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
@@ -9,6 +10,7 @@ const label=(x,y,t)=>`<text x="${x}" y="${y}" font-family="Georgia,serif" font-s
 const rect=(x,y,w,h,k=c,o=.14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${k}" fill="${k}" fill-opacity="${o}"/>`
 const def=(i,t,q,l,min,max,value,ref)=>[t,q,ref,[{label:l,min,max,value}],i]
 export const newDefs={
+...labs,
 abstract:def(1,'一个元素能生成多大的群？','在模 12 加法群里反复走相同的步子。哪一步第一次回到零？','步长 k',1,11,5,'把循环群中的重复相加画在钟面上。'),
 ode:def(1,'一片斜率，一族解','每一小段都给出方程 y′ = y 的局部方向。改变初值，看曲线会不会相交。','初值（十分位）',-10,10,6,'方向场与过给定初值的指数曲线。'),
 model:def(0,'借车与还车之间','一座车站有 12 个车位。按每小时的净流量更新库存，观察何时开始缺车。','初始库存',0,12,7,'分时段库存守恒，假设每时段只有净借出或净归还。'),
@@ -32,6 +34,7 @@ teaching:def(3,'第 k 层到底多了几个点？','先数最右列，再数最�
 }
 const ring=(i,n,x=160,y=106,r=77)=>[x+r*sin(tau*i/n),y-r*cos(tau*i/n)]
 export function sketch(id,n){
+if(labs[id])return explore(id,n)
 let s='',val,note
 if(id==='abstract'){
  let i=0;s=circle(160,106,77)+many(12,j=>dot(...ring(j,12),3,g)+label(...ring(j,12,160,111,96),j))

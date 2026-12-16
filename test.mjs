@@ -88,6 +88,26 @@ for(const rows of planRows)for(const x of rows)assert.ok(x.r.c&&x.r.c.groups.len
 for(const [q,id] of Object.entries({'数分Ⅱ':'analysis2','高代1':'algebra1','测概':'measure','近代':'abstract','图论':'plan/MAT23037','MAT23008':'plan/MAT23008'}))assert.ok(campusSearch(q).join('').includes('#bnu/'+id+'"'),q)
 for(const c of courses){
  assert.ok(picture(c.id).includes('<svg'))
- for(const l of c.lessons)assert.ok(campusLink(c,l).includes('#bnu/'+c.id))
+ for(const l of c.lessons)assert.ok(campusLink(c,l).includes((c.extension?'#bnu/ustc/':'#bnu/')+c.id))
 }
 console.log('BNU OK')
+
+import {categories,archive} from './public/ustc-data.js'
+const indexed=archive.flatMap(g=>g[3].map(d=>d[3]))
+assert.equal(Object.keys(categories).length,7)
+assert.ok(indexed.length>=634&&new Set(indexed).size>=631)
+assert.ok(indexed.every(f=>/^[a-z0-9_.-]+\.(pdf|zip)$/i.test(f)))
+for(const [cat,title,ids,docs] of archive){
+ assert.ok(categories[cat]&&title&&docs.length&&(cat==='Entrance'||ids.length))
+ for(const id of ids){
+  const c=courses.find(x=>x.id===id)
+  assert.ok(c&&campusLink(c).includes('#bnu/ustc/'+id+'"'),title)
+ }
+}
+for(const c of courses.filter(x=>x.extension)){
+ assert.ok(courses.find(x=>x.id===c.pre)&&c.lessons.length>=3)
+ assert.ok(c.lessons.every(l=>checks[c.id+'/'+l.old]))
+ assert.ok(campusLink(c).includes('#bnu/ustc/'+c.id))
+}
+for(const q of ['USTC','中科大 概率论 2025','图论','非参数统计','数分 期中','代数拓扑'])assert.ok(campusSearch(q).join('').includes('#bnu/ustc'),q)
+console.log('USTC OK',archive.length,indexed.length,new Set(indexed).size)
