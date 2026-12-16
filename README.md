@@ -4,15 +4,17 @@
 
 用手机或电脑[直接在线学习](https://math-atlas-lrs.jocosechasm32.chatgpt.site/)，无需下载代码。
 
-[北师大资料](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#bnu) · [中科大试卷](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#bnu/ustc) · [新增专题导读](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#home/ustc) · [反馈广场](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#feedback)
+[北师大资料](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#bnu) · [中科大试卷](docs/ustc/README.md#历年试卷) · [新增专题导读](docs/ustc/README.md#专题讲义) · [反馈广场](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#feedback)
 
-30 门原有课程和 34 门专题导读，共 800 节。新增专题每门含 3 节入门讲义，可从先修课、问题主线或一份试卷开始。读者可以从章节目录开始，也可以沿着一个问题逐步追问，结合公式索引、例题、图解实验和自测理解证明。
+[在 GitHub 直接查试卷、读讲义](docs/ustc/README.md)　网页版本请以上方入口的实际发布进度为准。
+
+本仓库包含 30 门原有课程和 34 门专题导读，共 800 节。新增专题每门含 3 节入门讲义，可从先修课、问题主线或一份试卷开始。读者可以从章节目录开始，也可以沿着一个问题逐步追问，结合公式索引、例题、图解实验和自测理解证明。
 
 - 在「数学分析」中比较逐点收敛与一致收敛，再检查什么条件允许交换极限和积分。
 - 在「测度与概率」中改变信息划分，观察条件期望与均方误差。
 - 在北师大专区搜索「数分Ⅱ」「测概」等校内简称，按文件名筛选往年资料并跳转到推荐复习章节。
 
-- 在中科大试卷页搜索「概率论 2025 期末」，或从[回归分析](https://math-atlas-lrs.jocosechasm32.chatgpt.site/#regression)进入数院、管院的对应试卷。
+- 在中科大试卷页搜索「概率论 2025 期末」，或从[回归分析](docs/ustc/regression.md)进入数院、管院的对应试卷。
 
 ## 本地开发
 
